@@ -5,7 +5,7 @@
   "mcpServers": {
     "french-energy-open-data": {
       "command": "npx",
-      "args": ["mcp-french-energy-open-data"]
+      "args": ["-y", "mcp-french-energy-open-data"]
     }
   }
 }

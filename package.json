@@ -1,7 +1,8 @@
 {
   "name": "mcp-french-energy-open-data",
   "version": "0.1.0",
-  "description": "MCP server for French open energy data: ODRE, \u00e9CO2mix, RTE/Enedis source discovery, and electricity mix helpers.",
+  "mcpName": "io.github.Hug0x0/mcp-french-energy-open-data",
+  "description": "MCP server for French open energy data: ODRE, éCO2mix, RTE/Enedis source discovery, and electricity mix helpers.",
   "type": "module",
   "bin": {
     "mcp-french-energy-open-data": "./dist/index.js"

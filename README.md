@@ -10,6 +10,14 @@ Includes ODRE catalog search, recent éCO2mix rows, and a computed electricity m
 
 ## Install
 
+Requires Node.js 20+.
+
+```bash
+claude mcp add french-energy-open-data -- npx -y mcp-french-energy-open-data
+```
+
+From source:
+
 ```bash
 npm install
 npm run build
@@ -24,7 +32,7 @@ npm run dev
   "mcpServers": {
     "french-energy-open-data": {
       "command": "npx",
-      "args": ["mcp-french-energy-open-data"]
+      "args": ["-y", "mcp-french-energy-open-data"]
     }
   }
 }
