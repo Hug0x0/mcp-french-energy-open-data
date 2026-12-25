@@ -69,6 +69,11 @@ function textFromHtml(html: string): string {
     .trim();
 }
 
+/** Quotes a text for an Opendatasoft query: the API refuses a doubled quote and wants a backslash. */
+function quote(value: string): string {
+  return `'${value.replace(/[\\']/g, '\\$&')}'`;
+}
+
 async function fetchJson<T>(url: string): Promise<T> {
   const response = await fetch(url, {
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
@@ -217,7 +222,7 @@ server.tool('french_energy_open_data_search_odre_catalog', 'Search the ODRE Open
 }, async ({ query, limit }) => {
   try {
     const url = new URL('https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets');
-    url.searchParams.set('where', `search('${query.replace(/'/g, "''")}')`);
+    url.searchParams.set('where', `search(${quote(query)})`);
     url.searchParams.set('limit', String(limit));
     return jsonResult({ query, result: await fetchJson<Record<string, unknown>>(url.toString()) });
   } catch (error) { return errorResult(error instanceof Error ? error.message : 'Failed to search ODRE catalog'); }
